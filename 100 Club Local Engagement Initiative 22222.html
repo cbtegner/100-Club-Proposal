@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Club Local Engagement Initiative</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            overflow: hidden;
+        }
+        
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            color: white;
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        h2 {
+            color: #fff;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            border-bottom: 3px solid rgba(255,255,255,0.3);
+            padding-bottom: 15px;
+        }
+        
+        h3 {
+            color: #f0f0f0;
+            font-size: 1.6em;
+            margin: 25px 0 15px 0;
+        }
+        
+        p, li {
+            color: #f5f5f5;
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .quote {
+            background: rgba(255,255,255,0.15);
+            border-left: 5px solid #ffd700;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            font-style: italic;
+        }
+        
+        table {
+            width: 100%;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        th {
+            background: rgba(0,0,0,0.3);
+            color: #ffd700;
+            padding: 15px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+        
+        td {
+            padding: 12px 15px;
+            color: #fff;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+        
+        .slide-number {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            color: rgba(255,255,255,0.6);
+            font-size: 1.2em;
+            z-index: 1000;
+        }
+        
+        .highlight {
+            background: rgba(255,215,0,0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        strong {
+            color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-number"><span id="current">1</span> / <span id="total">12</span></div>
+    
+    <div class="slide-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <h1>100 Club</h1>
+            <h2>Local County Level Engagement Initiative</h2>
+            <p style="font-size: 1.5em; margin-top: 60px; color: #ffd700;">Strategic Vision & Implementation Plan</p>
+        </div>
+
+        <!-- Slide 2: Strategic Vision -->
+        <div class="slide">
+            <h2>Strategic Vision</h2>
+            <ul style="font-size: 1.3em; line-height: 2;">
+                <li><strong>Chapter model:</strong> 5–6 chapters → $3M in 5 years</li>
+                <li><strong>Membership engine:</strong> Deep base of $100 donors (goal: 500 new in 3 yrs per chapter @ 10% conversion)</li>
+                <li><strong>Sponsorship engine:</strong> $1K – $100K donations; average $10K</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Marketing Rule of 7 -->
+        <div class="slide">
+            <h2>Our Engagement Model</h2>
+            <div class="quote">
+                <p>Our engagement model is grounded in the <strong>Marketing Rule of 7</strong> — repeated, high-quality interactions through social media, email, local events, and personal contact.</p>
+                <p style="margin-top: 15px;">Success hinges on <strong>quality and consistency</strong> rather than sheer quantity. Each exposure reinforces trust and familiarity, turning awareness into action.</p>
+            </div>
+        </div>
+
+        <!-- Slide 4: Core Offerings -->
+        <div class="slide">
+            <h2>Core Offer — What We Bring</h2>
+            <table>
+                <tr>
+                    <th>Service</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><strong>Voter + Donor Database</strong></td>
+                    <td>Full IL registered-voter file with overlays. Pilot: McHenry & Winnebago counties</td>
+                </tr>
+                <tr>
+                    <td><strong>Messaging Engine</strong></td>
+                    <td>World-class video, social, email content with national branding</td>
+                </tr>
+                <tr>
+                    <td><strong>Monday.com CRM</strong></td>
+                    <td>Track every contact through the funnel with leading & lagging KPIs</td>
+                </tr>
+                <tr>
+                    <td><strong>Events</strong></td>
+                    <td>3–4 small local + 1–2 big annual events per chapter</td>
+                </tr>
+                <tr>
+                    <td><strong>Elected Officials</strong></td>
+                    <td>Messages from aligned officials → highest response channel</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Slide 5: Narrative Framework -->
+        <div class="slide">
+            <h2>Narrative Framework</h2>
+            <h3>Universal Questions (answered in every asset)</h3>
+            <ol style="font-size: 1.3em;">
+                <li>What is the 100 Club?</li>
+                <li>Why do we exist?</li>
+                <li>Who do we serve?</li>
+                <li>How do we have impact?</li>
+                <li><strong>Call-to-action:</strong> Where/how can you help?</li>
+            </ol>
+        </div>
+
+        <!-- Slide 6: Localized Content -->
+        <div class="slide">
+            <h2>Localized Chapter Story</h2>
+            <h3>Short attendee interviews (30–60 sec)</h3>
+            <ul style="font-size: 1.3em;">
+                <li>Why I joined</li>
+                <li>How I make a difference</li>
+                <li>Easy to share the experience</li>
+                <li>Open to anyone – there's a place for you</li>
+            </ul>
+            <p style="margin-top: 40px; font-size: 1.2em;">Feature community business leaders to convey their unique place in the community and why the 100 Club's mission matters.</p>
+        </div>
+
+        <!-- Slide 7: Pilot Execution Plan -->
+        <div class="slide">
+            <h2>Pilot Execution Plan (3–6 Months)</h2>
+            <table>
+                <tr>
+                    <th>Phase</th>
+                    <th>Timeline</th>
+                    <th>Deliverables</th>
+                </tr>
+                <tr>
+                    <td><strong>Setup</strong></td>
+                    <td>Week 1–2</td>
+                    <td>Database snapshot → Monday.com boards</td>
+                </tr>
+                <tr>
+                    <td><strong>Content</strong></td>
+                    <td>Week 2–4</td>
+                    <td>3 videos + 6 social posts + 2 email templates</td>
+                </tr>
+                <tr>
+                    <td><strong>Launch</strong></td>
+                    <td>Week 5–8</td>
+                    <td>Boosted social + earned media + first event</td>
+                </tr>
+                <tr>
+                    <td><strong>Measure</strong></td>
+                    <td>Monthly</td>
+                    <td>Scorecard tracking</td>
+                </tr>
+                <tr>
+                    <td><strong>Optimize</strong></td>
+                    <td>Month 4–6</td>
+                    <td>A/B test subject lines, CTAs, event formats</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Slide 8: Target Audience Data -->
+        <div class="slide">
+            <h2>Target Audience: Trust in Police + Veteran Cause Donors</h2>
+            <table>
+                <tr>
+                    <th>County</th>
+                    <th>Total</th>
+                    <th>Mail</th>
+                    <th>SMS</th>
+                    <th>Phone</th>
+                    <th>Multi-Channel</th>
+                </tr>
+                <tr>
+                    <td><strong>Lake County</strong></td>
+                    <td>39,820</td>
+                    <td>7,605</td>
+                    <td>1,829</td>
+                    <td>12,992</td>
+                    <td>4,527</td>
+                </tr>
+                <tr>
+                    <td><strong>McHenry County</strong></td>
+                    <td>32,075</td>
+                    <td>5,767</td>
+                    <td>1,159</td>
+                    <td>12,248</td>
+                    <td>4,424</td>
+                </tr>
+                <tr>
+                    <td><strong>Winnebago/Boone</strong></td>
+                    <td>23,356</td>
+                    <td>5,708</td>
+                    <td>1,337</td>
+                    <td>8,902</td>
+                    <td>3,922</td>
+                </tr>
+            </table>
+            <p style="margin-top: 20px;">L2 DataMapping gives us the ability to Geo-Fence populations very likely to respond to our messaging.</p>
+        </div>
+
+        <!-- Slide 9: Facebook Strategy -->
+        <div class="slide">
+            <h2>Facebook Engagement Strategy</h2>
+            <p style="font-size: 1.3em; margin-bottom: 30px;">Creating Local Region/Chapter Level 100 Club Pages and Facebook Groups</p>
+            <h3>Lake County Example</h3>
+            <ul style="font-size: 1.2em;">
+                <li><strong>63-71% match rate</strong> to Facebook accounts = 25,883 people</li>
+                <li><strong>5% engagement</strong> in level-1 activities = 1,294 members</li>
+                <li><strong>5% level-2 conversion</strong> = 647 active donors</li>
+            </ul>
+            <p style="margin-top: 30px; font-size: 1.2em;">Tailored messaging to effectively reach segments — proven strategy for major world-class initiatives.</p>
+        </div>
+
+        <!-- Slide 10: Scorecard -->
+        <div class="slide">
+            <h2>Scorecard — Leading vs Lagging Indicators</h2>
+            <table>
+                <tr>
+                    <th>Type</th>
+                    <th>Metric</th>
+                    <th>Target (per chapter, 6 mo)</th>
+                </tr>
+                <tr>
+                    <td rowspan="5"><strong>Leading</strong></td>
+                    <td>Quality contacts</td>
+                    <td>30K names/emails</td>
+                </tr>
+                <tr>
+                    <td>Social posts</td>
+                    <td>24</td>
+                </tr>
+                <tr>
+                    <td>Events hosted</td>
+                    <td>3–4</td>
+                </tr>
+                <tr>
+                    <td>Click-through rate</td>
+                    <td>3–5%</td>
+                </tr>
+                <tr style="border-bottom: 3px solid rgba(255,255,255,0.3);"><td colspan="2"></td></tr>
+                <tr>
+                    <td rowspan="4"><strong>Lagging</strong></td>
+                    <td>New 100 Club members</td>
+                    <td>50–75</td>
+                </tr>
+                <tr>
+                    <td>New active promoters</td>
+                    <td>15–20</td>
+                </tr>
+                <tr>
+                    <td>Sponsorship pipeline</td>
+                    <td>$50K+</td>
+                </tr>
+                <tr>
+                    <td>Attendees → members</td>
+                    <td>20% conversion</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Slide 11: Budget -->
+        <div class="slide">
+            <h2>Budget Outline</h2>
+            <table>
+                <tr>
+                    <th style="width: 60%;">Line Item</th>
+                    <th>Cost</th>
+                </tr>
+                <tr>
+                    <td><strong>Base Pilot (McHenry + Winnebago)</strong></td>
+                    <td><strong style="font-size: 1.5em;">$10K (6 mo)</strong></td>
+                </tr>
+                <tr>
+                    <td style="padding-left: 40px;">Database licensing & Monday.com</td>
+                    <td>Included</td>
+                </tr>
+                <tr>
+                    <td style="padding-left: 40px;">Content creation (3 videos, graphics)</td>
+                    <td>Included</td>
+                </tr>
+                <tr>
+                    <td style="padding-left: 40px;">Event logistics (venue, light AV)</td>
+                    <td>Included</td>
+                </tr>
+                <tr>
+                    <td><strong>Optional Boosted Media</strong></td>
+                    <td>$2–5K per chapter</td>
+                </tr>
+                <tr>
+                    <td><strong>Earned Local Media</strong></td>
+                    <td>Cost: $0 | Value: $5K+</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Slide 12: Thank You -->
+        <div class="slide">
+            <h1 style="font-size: 4em; text-align: center; margin-top: 150px;">Thank You</h1>
+            <p style="text-align: center; font-size: 1.8em; margin-top: 50px; color: #ffd700;">Questions?</p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="prevSlide()">← Previous</button>
+        <button onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total').textContent = totalSlides;
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current').textContent = currentSlide + 1;
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>
